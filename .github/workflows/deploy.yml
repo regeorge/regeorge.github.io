@@ -1,4 +1,4 @@
-name: Build and deploy Personal AI OS
+name: Deploy Personal AI OS pages
 
 on:
   push:
@@ -19,18 +19,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Validate data (builds pages first, then validates)
-        run: node scripts/validate-data.mjs
-
-      - name: Build pages
-        run: node scripts/build-site.mjs
-
-      - name: Publish generated pages
+      - name: Publish pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
